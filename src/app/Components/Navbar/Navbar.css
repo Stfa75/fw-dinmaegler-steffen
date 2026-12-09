@@ -1,0 +1,24 @@
+
+.navigation {
+    max-width: 1920px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-evenly; 
+}
+.logoImg{
+    margin-top: 15px;
+}
+.links{
+ display: flex;
+ justify-content: center;
+ margin-top: 24px;
+ gap: 15px;
+ align-items: center;
+ 
+
+}
+.links li{
+ font-weight: 200;
+ font-size: 18px; 
+ font-family: var(--font-roboto), sans-serif;
+}

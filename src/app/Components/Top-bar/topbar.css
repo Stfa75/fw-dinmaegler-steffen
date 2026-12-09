@@ -1,0 +1,54 @@
+.infoBox{
+    max-width: 1920px;
+    height: 52px;
+    background-color: rgba(22, 42, 65, 1);
+    display: flex;
+    justify-content: space-around;
+    border: 1px solid black;
+}
+.mail{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.telefon{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.sektion2{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.infoBox p{
+ color: white;
+ font-weight: 200;
+ font-size: 0.5rem; 
+ font-family: var(--font-roboto), sans-serif;
+  
+}
+.sektion1{
+    display: flex;
+    justify-content: start;
+    gap: 30px;
+}
+.infoBox img{
+    width: 10px;
+    height: 10px;
+}
+.loginLink {
+  display: inline-flex; /* eller flex */
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: white;
+  font-family: var(--font-roboto), sans-serif;
+  font-weight: 100;
+  font-size: 0.5rem;
+  white-space: nowrap; /* forhindrer at "Log ind" bryder om på to linjer */
+}
+
+.loginLink img {
+  flex-shrink: 0; /* sikrer at ikonet ikke bliver mast */
+}
