@@ -1,0 +1,51 @@
+
+.frontImg img{
+    margin-top: 20px;
+}
+.box h1{
+ font-size: 2.8rem;
+ font-weight: 600;
+ position: relative;
+ bottom: 500px;
+ left: 650px;
+ color: white;
+
+}
+.form{
+max-width: 900px;
+height: 200;
+border: 1px solid black;
+background-color: white;
+position: relative;
+left: 500px;
+bottom: 450px;
+}
+.form h2{
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding-top: 40px;
+    padding-left: 20px;
+}
+input[type= search]{
+    width: 80%;
+    height: 50px;
+    border: 1px solid black;
+    margin-left: 25px;
+    margin-top: 10px;
+}
+.label{
+    display: block;
+    margin-left: 20px;
+    margin-top: 25px;
+}
+.spanelement{
+    border-bottom: 3px solid black;
+}
+button[type=submit]{
+    width: 12%;
+    height: 50px;
+    border: 1px solid black;
+    background-color: rgba(22, 42, 65, 1);
+    color: white;
+    margin-left: 10px;
+}

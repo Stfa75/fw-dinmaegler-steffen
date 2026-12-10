@@ -4,6 +4,15 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "dinmaegler.up.railway.app",
+        pathname: "/file-bucket/**",
+      },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
