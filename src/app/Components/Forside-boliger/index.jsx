@@ -1,3 +1,5 @@
+"use cache";
+
 import Image from "next/image";
 import "./boliger.css";
 
@@ -51,7 +53,7 @@ export default async function HouseCard() {
                     </p>
                   </div>
                   <div>
-                    <p>{home.price} Kr.</p>
+                    <p> Kr. {home.price}</p>
                   </div>
                 </section>
               </div>

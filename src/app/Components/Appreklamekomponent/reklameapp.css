@@ -1,0 +1,78 @@
+
+.appreklame{
+    max-width: 1920px;
+    height: 525px;
+    width: 100%;
+    background-color:rgba(22, 42, 65, 1);
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 0 auto;
+     
+}
+
+.introtekst h1{
+    color: white;
+    font-size: 3rem;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 7rem;
+    margin-right: 325px;  
+}
+
+.introtekst p{
+ margin-top: 20px;
+ color: white;
+ font-size: 1.2rem;
+}
+.appknapper{
+    width: 50%;    
+    display: flex;
+    justify-content:center;
+    gap: 50px;
+    margin-top: 40px;
+}
+.appleknap{
+    width: 200px;
+    height: 50px;
+    border: 1px solid black;
+    background-color: white;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:2px
+
+}
+.appleknap img{
+    width: 20px;
+    height: 20px;
+}
+.appleknap p{
+    font-size: 1.1rem;
+}
+.googleknap{
+    width: 200px;
+    height: 50px;
+    border: 3px solid black;
+    background-color:rgba(22, 42, 65, 1);
+    color: rgb(255, 255, 255);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:2px
+
+}
+.googleknap img{
+    width: 20px;
+    height: 20px;
+    
+}
+.googleknap p{
+    font-size: 1.1rem;
+}
+.højre-side{
+    display: flex;
+    justify-content: center;
+    margin-top: 100px;
+}

@@ -1,51 +1,109 @@
+.heroSection {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: var(--font-roboto), sans-serif;
+}
 
-.frontImg img{
-    margin-top: 20px;
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
-.box h1{
- font-size: 2.8rem;
- font-weight: 600;
- position: relative;
- bottom: 500px;
- left: 650px;
- color: white;
 
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
-.form{
-max-width: 900px;
-height: 200;
-border: 1px solid black;
-background-color: white;
-position: relative;
-left: 500px;
-bottom: 450px;
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
 }
-.form h2{
-    font-size: 1.2rem;
-    font-weight: 500;
-    padding-top: 40px;
-    padding-left: 20px;
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
 }
-input[type= search]{
-    width: 80%;
-    height: 50px;
-    border: 1px solid black;
-    margin-left: 25px;
-    margin-top: 10px;
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
 }
-.label{
-    display: block;
-    margin-left: 20px;
-    margin-top: 25px;
+
+.formCard {
+  width: 100%;
+  min-height: 200px;
+  padding: 32px 28px;
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  box-sizing: border-box;
 }
-.spanelement{
-    border-bottom: 3px solid black;
+
+.formHeading {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #111111;
 }
-button[type=submit]{
-    width: 12%;
-    height: 50px;
-    border: 1px solid black;
-    background-color: rgba(22, 42, 65, 1);
-    color: white;
-    margin-left: 10px;
+
+.spanelement {
+  border-bottom: 3px solid #000000;
+  padding-bottom: 2px;
+}
+
+.label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: #222222;
+}
+
+.inputfelt {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid #000000;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.searchButton {
+  width: 120px;
+  flex-shrink: 0;
+  height: 50px;
+  border: 1px solid #000000;
+  background-color: rgba(22, 42, 65, 1);
+  color: #ffffff;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
 }

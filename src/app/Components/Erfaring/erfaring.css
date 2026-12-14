@@ -1,0 +1,144 @@
+.experience {
+  max-width: 1280px;
+  margin: 100px auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  font-family: var(--font-roboto), sans-serif;
+  box-sizing: border-box;
+}
+
+/* Venstre side: billede, ramme og blåt kvadrat */
+.familieBillede {
+  position: relative;
+  width: 470px;
+  height: 460px;
+  flex-shrink: 0;
+}
+
+.billede1 {
+  display: block;
+  width: 470px;
+  height: 500px;
+  object-fit: cover;
+}
+
+.billede2 {
+  position: absolute;
+  top: 40px;
+  left: 35px;
+  width: 475px;
+  height: 500px;
+  pointer-events: none;
+}
+
+.erfaringsKort {
+  position: absolute;
+  right: -25px;
+  bottom: -75px;
+  width: 210px;
+  height: 210px;
+}
+
+.billede3 {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.erfaringsTekst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+  padding: 16px;
+}
+
+.nummer {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.erfaringsLabel {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Højre side: tekst og ikoner */
+.tekstKolonne {
+  flex: 1;
+  max-width: 560px;
+}
+
+.tekst h2 {
+  margin: 0 0 16px;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: rgba(22, 42, 65, 1);
+}
+
+.underoverskrift {
+  margin: 0 0 20px;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #222222;
+}
+
+.tekst p {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #444444;
+}
+
+/* Statistik-ikoner nederst */
+.ikoner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-top: 32px;
+}
+
+.statistikItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ikonBoks {
+  width: 64px;
+  height: 64px;
+  background-color: #eef1f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.statistikTekst {
+  display: flex;
+  flex-direction: column;
+}
+
+.statistikTekst strong {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: rgba(22, 42, 65, 1);
+}
+
+.statistikTekst span {
+  font-size: 0.95rem;
+  color: #555555;
+}

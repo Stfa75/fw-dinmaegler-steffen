@@ -2,42 +2,47 @@ import Image from "next/image";
 import Link from "next/link";
 import "./topbar.css";
 
-export default function bluebar() {
+export default function TopBar() {
   return (
-    <>
-      <article className="infoBox">
-        <section className="sektion1">
-          <div className="mail">
+    <div className="infoBox">
+      <div className="infoBox__inner">
+        <div className="sektion1">
+          <a href="mailto:4000@dinmaegler.dk" className="mail">
             <Image
               src="/papirikon.png"
-              alt="billede af papirflyver"
-              width={20}
-              height={20}
+              alt=""
+              width={18}
+              height={18}
+              className="topbarIcon"
             />
-            <p>4000@dinmaegler.dk</p>
-          </div>
-          <div className="telefon">
+            <span>4000@dinmaegler.dk</span>
+          </a>
+
+          <a href="tel:+4570704000" className="telefon">
             <Image
               src="/telefonikon.png"
-              alt="billede af telefonrør"
-              width={20}
-              height={20}
+              alt=""
+              width={18}
+              height={18}
+              className="topbarIcon"
             />
-            <p>+45 70 70 4000</p>
-          </div>
-        </section>
-        <section className="sektion2">
+            <span>+45 70 70 4000</span>
+          </a>
+        </div>
+
+        <div className="sektion2">
           <Link href="/login" className="loginLink">
             <Image
               src="/brugerikon.png"
-              alt="brugerikon"
-              width={20}
-              height={20}
+              alt=""
+              width={18}
+              height={18}
+              className="topbarIcon"
             />
             <span>Log ind</span>
           </Link>
-        </section>
-      </article>
-    </>
+        </div>
+      </div>
+    </div>
   );
 }
