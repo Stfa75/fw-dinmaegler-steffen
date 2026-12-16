@@ -1,24 +1,19 @@
-"use cache";
+"use cache"
 
 import Image from "next/image";
-import "./boliger.css";
+import "../Components/Forside-boliger/boliger.css"
+
 
 export default async function HouseCard() {
   const svar = await fetch(
-    `https://dinmaegler.up.railway.app/homes?limit=4&offset=0`,
+    `https://dinmaegler.up.railway.app/homes`,
   );
   const data = await svar.json();
 
   return (
     <>
       <div className="wrapper">
-        <section className="text">
-          <h1>Udvalgte Boliger</h1>
-          <p>
-            There are many variations of passages of Lorem Ipsum available but
-            the this in majority <br /> have suffered alteration in some
-          </p>
-        </section>
+     
         <div className="home-grid">
           {data.data.map((home) => (
             <article key={home.id} className="home-card">

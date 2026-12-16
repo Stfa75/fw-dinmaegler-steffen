@@ -1,11 +1,9 @@
 .infoBox {
-  max-width: 1920px;
   width: 100%;
   min-height: 52px;
   background-color: rgba(22, 42, 65, 1);
   color: #ffffff;
   font-family: var(--font-roboto), sans-serif;
-  
 }
 
 .infoBox__inner {
@@ -16,19 +14,16 @@
   padding: 8px 24px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 24px;
   box-sizing: border-box;
-  
 }
 
 .sektion1 {
-  width: 50%;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 28px;
-  
 }
 
 .mail,

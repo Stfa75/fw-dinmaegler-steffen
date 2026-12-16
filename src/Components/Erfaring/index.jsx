@@ -15,7 +15,7 @@ export default function Erfaring() {
 
         <Image
           src="/ramme.png"
-          alt="en blå ramme"
+          alt=""
           width={435}
           height={475}
           className="billede2"
@@ -23,8 +23,8 @@ export default function Erfaring() {
 
         <div className="erfaringsKort">
           <Image
-            src="/blue.png"
-            alt="en blå firkant"
+            src="/blueretangel.png"
+            alt=""
             width={210}
             height={210}
             className="billede3"
@@ -44,7 +44,8 @@ export default function Erfaring() {
         <div className="tekst">
           <h2 id="erfaring-titel">
             Vi har fulgt danskerne hjem
-            <br />i snart 4 årtier
+            <br />
+            i snart 4 årtier
           </h2>
           <p className="underoverskrift">Det synes vi siger noget om os</p>
           <p>

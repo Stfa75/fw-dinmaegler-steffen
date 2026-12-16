@@ -1,0 +1,10 @@
+
+.endname{
+    max-width: 1920px;
+    height: 100px;
+    background-color: rgba(22, 42, 65, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}

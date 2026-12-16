@@ -1,11 +1,12 @@
 import Image from "next/image";
-import Top from "./Components/Top-bar/index"
-import Nav from "./Components/Navbar/index"
-import Srcform from"./Components/Searchform/index"
-import Boliger from"./Components/Forside-boliger/index"
-import Erfaring from"./Components/Erfaring/index"
-import Agent from"./Components/Agentkomponent/index"
-import Reklame from "./Components/Appreklamekomponent/index"  
+import Top from "../Components/Top-bar/index"
+import Nav from "../Components/Navbar/index"
+import Srcform from"../Components/Searchform/index"
+import Boliger from"../Components/Forside-boliger/index"
+import Erfaring from"../Components/Erfaring/index"
+import Agent from"../Components/Agentkomponent/index"
+import Reklame from "../Components/Appreklamekomponent/index"
+import Footer from "../Components/Footerkomponent/index"
 
 
 export default function Home() {
@@ -18,6 +19,8 @@ export default function Home() {
     <Boliger />
     <Agent />    
     <Reklame />
+    <Footer />
+    
     </>
   );
 }

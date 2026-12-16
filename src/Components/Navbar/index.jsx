@@ -19,7 +19,7 @@ export default function NavBar() {
         <nav aria-label="Hovednavigation">
           <ul className="links">
             <li>
-              <Link href="/boliger">Boliger</Link>
+              <Link href="/Boliger">Boliger</Link>
             </li>
             <li>
               <Link href="/maegler">Mæglere</Link>

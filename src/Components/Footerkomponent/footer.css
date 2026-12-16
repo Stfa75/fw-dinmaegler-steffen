@@ -1,0 +1,172 @@
+/* Kun gældende for selve footer-komponenten */
+.dm-footer {
+  background: linear-gradient(to bottom, #f8f9fb 0%, #f8f9fb 74%, #ffffff 74%, #ffffff 100%);
+  padding: 60px 20px 60px 20px;
+  color: #333333;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Øverste sektion med logo og introtekst */
+.dm-footer .top {
+  max-width: 1100px;
+  margin: 0 auto 40px auto;
+}
+
+.dm-footer .logoImg {
+  margin-bottom: 16px;
+}
+
+.dm-footer .top p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555555;
+  margin: 0;
+}
+
+/* Midtersektion med 2 kolonner */
+.dm-footer .middlepart {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 80px;
+}
+
+/* Venstre kolonne: Den hvide kontaktboks */
+.dm-footer .side1 {
+  background-color: #ffffff;
+  padding: 40px;
+  width: 440px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* De 3 kontakt-rækker (ikon + tekst) */
+.dm-footer .telefonnummer,
+.dm-footer .papirflyver,
+.dm-footer .mapikon {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dm-footer .telefonnummer img,
+.dm-footer .papirflyver img,
+.dm-footer .mapikon img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Første linje (lille label) og anden linje (fed tekst) i kontakt-rækkerne */
+.dm-footer .telefonnummer p,
+.dm-footer .papirflyver p,
+.dm-footer .mapikon p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #162a41;
+  line-height: 1.5;
+}
+
+.dm-footer .telefonnummer p::first-line,
+.dm-footer .papirflyver p::first-line,
+.dm-footer .mapikon p::first-line {
+  font-size: 12px;
+  font-weight: 400;
+  color: #888888;
+}
+
+/* Teksten nederst i den hvide boks */
+.dm-footer .side1 > p {
+  margin: 10px 0 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555555;
+}
+
+/* Højre kolonne: Quick Links og DMS */
+.dm-footer .side2 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dm-footer .Navigation {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  padding-top: 10px;
+}
+
+.dm-footer .Navigation h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #162a41;
+  margin: 0 0 20px 0;
+}
+
+.dm-footer .Navigation nav {
+  margin-bottom: auto;
+}
+
+.dm-footer .Navigation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dm-footer .Navigation a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.dm-footer .Navigation a:hover {
+  color: #162a41;
+  text-decoration: underline;
+}
+
+/* Medlem af DMS i bunden til højre */
+.dm-footer .Navigation > div {
+  margin-top: 60px;
+  padding-bottom: 10px;
+}
+
+.dm-footer .Navigation > div p {
+  margin: 0;
+  font-size: 12px;
+  color: #888888;
+  line-height: 1.3;
+}
+
+.dm-footer .dms-big {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #7a7a7a;
+  line-height: 1.1;
+  margin: 2px 0;
+}
+
+/* Responsiv tilpasning til mindre skærme */
+@media (max-width: 850px) {
+  .dm-footer .middlepart {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .dm-footer .side1 {
+    width: 100%;
+    max-width: 440px;
+  }
+}
