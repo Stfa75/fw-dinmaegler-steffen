@@ -1,0 +1,27 @@
+.sortWrapper{
+    max-width: 1920px;
+    
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 400px;
+    gap: 20px;
+}
+
+.understreg{
+  display: inline-block;
+  border-bottom: 4px solid currentColor; /* 4px tyk streg i samme farve som teksten */
+ 
+}
+h1{
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+.typeBox{
+    width: 335px;
+    height: 50px;
+    border: 2px solid black;
+    margin-bottom: 50px;
+}

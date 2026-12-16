@@ -1,0 +1,65 @@
+.dm-pris-filter {
+  max-width: 300px;
+}
+
+.dm-pris-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.dm-slider-box {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.dm-slider-spor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #d9dfe6;
+  border-radius: 999px;
+}
+
+.dm-slider-aktiv {
+  position: absolute;
+  height: 4px;
+  background-color: #162a41;
+  border-radius: 999px;
+}
+
+.dm-range-input {
+  position: relative;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  pointer-events: none;
+  margin: 0;
+}
+
+.dm-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #162a41;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.dm-range-input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #162a41;
+  cursor: pointer;
+  pointer-events: auto;
+}

@@ -1,0 +1,18 @@
+.filter-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-item {
+  flex: 0 0 auto;
+}
+
+.filter-price {
+  width: 100%;
+  max-width: 300px;
+  flex: 0 1 300px;
+}

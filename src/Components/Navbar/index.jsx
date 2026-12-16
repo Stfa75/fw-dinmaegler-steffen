@@ -22,7 +22,7 @@ export default function NavBar() {
               <Link href="/Boliger">Boliger</Link>
             </li>
             <li>
-              <Link href="/maegler">Mæglere</Link>
+              <Link href="/Agenter">Mæglere</Link>
             </li>
             <li>
               <Link href="/favoritter">Favoritter</Link>

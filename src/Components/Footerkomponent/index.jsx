@@ -69,10 +69,10 @@ export default function Footer() {
             <nav aria-label="footerNav">
               <ul>
                 <li>
-                  <a href="/boliger">Boligere til salg</a>
+                  <a href="/Boliger">Boligere til salg</a>
                 </li>
                 <li>
-                  <a href="/maegler">Mæglere</a>
+                  <a href="/Agenter">Mæglere</a>
                 </li>
                 <li>
                   <a href="/kontakt">Kontakt os</a>
