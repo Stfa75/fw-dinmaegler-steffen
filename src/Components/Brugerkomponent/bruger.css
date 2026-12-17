@@ -1,0 +1,60 @@
+
+.formWrapper{
+ max-width: 1920px;
+ margin: 0 auto;
+ 
+}
+.titel{
+    width: 100%;
+    height: 190px;
+    background-color: rgba(51, 72, 92, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+.titel h1{
+    color: white;
+    font-size: 2rem;
+    font-weight: 600;
+    
+}
+.kasseWrap{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50 auto;
+}
+.formKasse{
+    width: 35%;
+    height: 700px;
+    border: 1px solid rgb(171, 214, 228);
+    box-shadow: 0 14px 36px rgba(22, 42, 65, 0.12);
+}
+.formKasse h2{
+    text-align: center;
+    margin-top: 50px;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+.flexKasse{
+ width: 100%;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: start;
+ margin-left: 100px;
+ margin-top: 25px;
+ row-gap: 5px;
+}
+.textFelt{
+    width: 475px;
+    height: 60px;
+    border: 1px solid black;
+}
+.opret-knap{
+    margin: 20px auto;
+    background-color: rgba(22, 42, 65, 1);
+}
+

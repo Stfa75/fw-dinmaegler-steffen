@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Sortering from "../Sorteringskomponent/index";
 import Pris from "../Prisintervalkomponent/index";
 import HjerteKnap from "../Hjerteknapkomponent/index";
@@ -62,52 +63,69 @@ export default function BoligListeClient({ homes = [] }) {
 
       <div className="home-grid">
         {filtreredeBoliger.length > 0 ? (
-          filtreredeBoliger.map((home) => (
-            <article key={home.id} className="home-card">
-              <div className="billede-boks">
-                <Image
-                  src={`https://dinmaegler.up.railway.app/file-bucket${home.thumbnail.path}`}
-                  alt={`Billede af ${home.address1}`}
-                  width={home.thumbnail.width}
-                  height={home.thumbnail.width}
-                  className="homeImg"
-                />
-                <HjerteKnap
-                  erFavorit={Boolean(favoritter[home.id])}
-                  onToggle={() => toggleFavorit(home.id)}
-                  adresse={home.address1}
-                />
-              </div>
+          filtreredeBoliger.map((home) => {
+            const boligUrl = `/Boligdetalje/${home.slug}`;
 
-              <div className="card-content">
-                <h3>{home.address1}</h3>
-                <p className="postnr">
-                  {home.postalcode} {home.city}
-                </p>
+            return (
+              <article key={home.id} className="home-card">
+                <div className="billede-boks">
+                  <Link href={boligUrl} className="card-link-billede">
+                    <Image
+                      src={`https://dinmaegler.up.railway.app/file-bucket${home.thumbnail.path}`}
+                      alt={`Billede af ${home.address1}`}
+                      width={home.thumbnail.width}
+                      height={home.thumbnail.width}
+                      className="homeImg"
+                    />
+                  </Link>
 
-                <div className="ejerudgift">
-                  <div className="ejendom">
-                    <p className="fed">{home.type}</p>
-                    <p>- Ejerudgift {home.cost} Kr</p>
+                  <div
+                    className="hjerte-wrapper"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }}
+                  >
+                    <HjerteKnap
+                      erFavorit={Boolean(favoritter[home.id])}
+                      onToggle={() => toggleFavorit(home.id)}
+                      adresse={home.address1}
+                    />
                   </div>
                 </div>
 
-                <section className="BottomInfo">
-                  <div className="info1">
-                    <p className="energyBox">{home.energylabel}</p>
-                  </div>
-                  <div>
-                    <p>
-                      Værelser {home.rooms} - {home.livingspace} m2
+                <Link href={boligUrl} className="card-link-indhold">
+                  <div className="card-content">
+                    <h3>{home.address1}</h3>
+                    <p className="postnr">
+                      {home.postalcode} {home.city}
                     </p>
+
+                    <div className="ejerudgift">
+                      <div className="ejendom">
+                        <p className="fed">{home.type}</p>
+                        <p>- Ejerudgift {home.cost} Kr</p>
+                      </div>
+                    </div>
+
+                    <section className="BottomInfo">
+                      <div className="info1">
+                        <p className="energyBox">{home.energylabel}</p>
+                      </div>
+                      <div>
+                        <p>
+                          Værelser {home.rooms} - {home.livingspace} m2
+                        </p>
+                      </div>
+                      <div>
+                        <p> Kr. {home.price}</p>
+                      </div>
+                    </section>
                   </div>
-                  <div>
-                    <p> Kr. {home.price}</p>
-                  </div>
-                </section>
-              </div>
-            </article>
-          ))
+                </Link>
+              </article>
+            );
+          })
         ) : (
           <p>Ingen boliger fundet med det valgte filter.</p>
         )}

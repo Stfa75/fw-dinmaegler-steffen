@@ -31,7 +31,7 @@ export default function TopBar() {
         </div>
 
         <div className="sektion2">
-          <Link href="/login" className="loginLink">
+          <Link href="/Login" className="loginLink">
             <Image
               src="/brugerikon.png"
               alt=""

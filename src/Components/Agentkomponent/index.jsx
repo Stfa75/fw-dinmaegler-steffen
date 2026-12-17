@@ -1,3 +1,5 @@
+"use cache";
+
 import Image from "next/image";
 import Link from "next/link";
 import "./agenter.css";
@@ -5,9 +7,6 @@ import "./agenter.css";
 export default async function Maegler() {
   const agent = await fetch(
     `https://dinmaegler.up.railway.app/agents?limit=3&offset=0`,
-    {
-      cache: "no-store",
-    }
   );
 
   if (!agent.ok) {
