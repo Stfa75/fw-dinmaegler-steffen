@@ -4,7 +4,7 @@ import "./Agenter.css";
 
 export default async function Maegler() {
   const agent = await fetch(`https://dinmaegler.up.railway.app/agents`, {
-    cache: "no-store",
+    next: { revalidate: 60 },
   });
 
   if (!agent.ok) {

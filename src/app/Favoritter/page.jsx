@@ -3,7 +3,7 @@ import FavoritterClient from "../../Components/Favoritkomponentet/favoritterClie
 
 export default async function FavoritterPage() {
   const res = await fetch("https://dinmaegler.up.railway.app/homes", {
-    cache: "no-store",
+    next: { revalidate: 60 },
   });
   const json = res.ok ? await res.json() : [];
 
