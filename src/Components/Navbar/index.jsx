@@ -25,10 +25,10 @@ export default function NavBar() {
               <Link href="/Agenter">Mæglere</Link>
             </li>
             <li>
-              <Link href="/favoritter">Favoritter</Link>
+              <Link href="/Favoritter">Favoritter</Link>
             </li>
             <li>
-              <Link href="/kontakt">Kontakt Os</Link>
+              <Link href="/Kontakt">Kontakt Os</Link>
             </li>
           </ul>
         </nav>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import"./detalje.css"
 
 const API = "https://dinmaegler.up.railway.app";
 
@@ -28,14 +29,15 @@ export default async function BoligDetalje({ slug }) {
         </section>
       )}
 
-      <section>
+      <section className="topInfo">
         <div>
           <h1>{home.address1}</h1>
           <p>
             {home.postalcode} {home.city}
           </p>
         </div>
-        <div>
+        <section className="ikonKasse">
+          <div className="ikoner">
           <Image
             src="/Group54.png"
             alt="se billeder af hus"
@@ -43,7 +45,7 @@ export default async function BoligDetalje({ slug }) {
             height={35}
           />
         </div>
-        <div>
+        <div className="ikoner">
           <Image
             src="/Group55.png"
             alt="se tegning af hus"
@@ -51,7 +53,7 @@ export default async function BoligDetalje({ slug }) {
             height={37}
           />
         </div>
-        <div>
+        <div className="ikoner">
           <Image
             src="/Group56.png"
             alt="se på kort"
@@ -59,15 +61,18 @@ export default async function BoligDetalje({ slug }) {
             height={37}
           />
         </div>
-        <div>
+        <div className="ikoner">
           <Image
             src="/Group57.png"
             alt="føj til favoritter"
             width={37}
             height={37}
           />
-        </div>
-        <div>{home.price.toLocaleString("da-DK")} kr.</div>
+          </div>
+          </section>
+          
+        <div className="penge">
+          <p>kr {home.price.toLocaleString("da-DK")} </p></div>
       </section>
 
       <section>

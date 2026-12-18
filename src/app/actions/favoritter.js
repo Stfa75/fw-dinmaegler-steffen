@@ -6,14 +6,21 @@ import { revalidatePath } from "next/cache";
 const API_URL = "https://dinmaegler.up.railway.app";
 const COOKIE_NAME = "dinmaegler_token";
 
-function normalizeFavorites(payload) {
-  if (Array.isArray(payload)) {
-    return payload;
-  }
-  if (payload && typeof payload === "object" && Array.isArray(payload.favorites)) {
-    return payload.favorites;
-  }
-  return [];
+function extractFavoriteIds(payload) {
+  const list = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.favorites)
+      ? payload.favorites
+      : Array.isArray(payload?.data)
+        ? payload.data
+        : [];
+
+  return list
+    .map((item) => {
+      if (typeof item === "string" || typeof item === "number") return String(item);
+      return String(item?.id ?? item?.homeId ?? item?.home?.id ?? "");
+    })
+    .filter(Boolean);
 }
 
 async function safeJson(res) {
@@ -24,34 +31,32 @@ async function safeJson(res) {
   }
 }
 
-export async function getFavoritesAction() {
+async function getAuthToken() {
   const cookieStore = await cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
+  return cookieStore.get(COOKIE_NAME)?.value ?? null;
+}
 
-  if (!token) {
-    return [];
-  }
+export async function getFavoritesAction() {
+  const token = await getAuthToken();
+  if (!token) return [];
 
   const res = await fetch(`${API_URL}/favorites`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
+      Accept: "application/json",
     },
     cache: "no-store",
   });
 
-  if (!res.ok) {
-    return [];
-  }
+  if (!res.ok) return [];
 
   const data = await safeJson(res);
-  return normalizeFavorites(data);
+  return extractFavoriteIds(data);
 }
 
 export async function toggleFavoriteAction(homeId, erFavorit) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
-
+  const token = await getAuthToken();
   if (!token) {
     return { ok: false, status: 401, error: "Ikke logget ind" };
   }
@@ -61,62 +66,34 @@ export async function toggleFavoriteAction(homeId, erFavorit) {
   }
 
   const id = encodeURIComponent(String(homeId));
-  const candidates = erFavorit
-    ? [
-        { method: "DELETE", url: `${API_URL}/favorites/${id}` },
-        { method: "DELETE", url: `${API_URL}/favorites/remove/${id}` },
-        { method: "DELETE", url: `${API_URL}/users/favorites/${id}` },
-      ]
-    : [
-        { method: "POST", url: `${API_URL}/favorites/${id}` },
-        { method: "POST", url: `${API_URL}/favorites/add/${id}` },
-        { method: "POST", url: `${API_URL}/users/favorites/${id}` },
-      ];
+  const method = erFavorit ? "DELETE" : "POST";
+  const url = `${API_URL}/favorites/${id}`;
 
-  let lastFailure = { status: 404, error: "Kunne ikke opdatere favorit" };
+  const res = await fetch(url, {
+    method,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json",
+    },
+    cache: "no-store",
+  });
 
-  for (const req of candidates) {
-    const res = await fetch(req.url, {
-      method: req.method,
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/json",
-      },
-      cache: "no-store",
-    });
+  const data = await safeJson(res);
 
-    if (res.status === 404) {
-      lastFailure = {
-        status: 404,
-        error: `404 på ${req.method} ${req.url}`,
-      };
-      continue;
-    }
-
-    if (!res.ok) {
-      return {
-        ok: false,
-        status: res.status,
-        error: `Fejl (${res.status}) på ${req.method} ${req.url}`,
-      };
-    }
-
-    const data = await safeJson(res);
-    const updatedFavorites = normalizeFavorites(data);
-
-    revalidatePath("/favoritter");
-    revalidatePath("/Boliger");
-
+  if (!res.ok) {
     return {
-      ok: true,
-      erFavorit: !erFavorit,
-      favorites: updatedFavorites,
+      ok: false,
+      status: res.status,
+      error: data?.message ?? `Fejl (${res.status}) på ${method} ${url}`,
     };
   }
 
+  revalidatePath("/favoritter");
+  revalidatePath("/Boliger");
+
   return {
-    ok: false,
-    status: lastFailure.status,
-    error: lastFailure.error,
+    ok: true,
+    erFavorit: !erFavorit,
+    favoriteIds: extractFavoriteIds(data),
   };
 }

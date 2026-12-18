@@ -1,93 +1,55 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Sortering from "../Sorteringskomponent/index";
 import Pris from "../Prisintervalkomponent/index";
 import HjerteKnap from "../Hjerteknapkomponent/index";
-import { toggleFavoriteAction } from "../../app/actions/favoritter";
 import "./boligliste.css";
 
 const MIN_PRIS = 0;
 const MAX_PRIS = 15000000;
-const EMPTY_FAVORITE_IDS = [];
+const STORAGE_KEY = "dinmaegler_favoritter";
 
-export default function BoligListeClient({
-  homes = [],
-  favoriteIds = EMPTY_FAVORITE_IDS,
-}) {
-  const router = useRouter();
+export default function BoligListeClient({ homes = [] }) {
   const [valgtType, setValgtType] = useState("alle");
   const [prisInterval, setPrisInterval] = useState({
     min: MIN_PRIS,
     max: MAX_PRIS,
   });
-  const [favoritOverrides, setFavoritOverrides] = useState({});
-  const [pendingIds, setPendingIds] = useState(() => new Set());
-  const [fejlBesked, setFejlBesked] = useState(null);
-  const [, startTransition] = useTransition();
+  const [favoriteIds, setFavoriteIds] = useState([]);
 
-  const serverFavoriteSet = new Set(Array.isArray(favoriteIds) ? favoriteIds : []);
+useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            setFavoriteIds(parsed.map(String));
+          }
+        }
+      } catch {
+        setFavoriteIds([]);
+      }
+    }, 0);
 
-  const erBoligFavorit = (id) => {
-    if (Object.prototype.hasOwnProperty.call(favoritOverrides, id)) {
-      return Boolean(favoritOverrides[id]);
-    }
-    return serverFavoriteSet.has(id);
-  };
+    return () => clearTimeout(timer);
+  }, []);
+
+  const erBoligFavorit = (id) => favoriteIds.includes(String(id));
 
   const toggleFavorit = (id) => {
-    if (pendingIds.has(id)) return;
+    const stringId = String(id);
 
-    const nuværende = erBoligFavorit(id);
-    const næste = !nuværende;
+    setFavoriteIds((prev) => {
+      const next = prev.includes(stringId)
+        ? prev.filter((item) => item !== stringId)
+        : [...prev, stringId];
 
-    setFejlBesked(null);
-    setPendingIds((prev) => {
-      const next = new Set(prev);
-      next.add(id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       return next;
-    });
-    setFavoritOverrides((prev) => ({
-      ...prev,
-      [id]: næste,
-    }));
-
-    startTransition(async () => {
-      try {
-        const result = await toggleFavoriteAction(id, nuværende);
-
-        if (!result?.ok) {
-          setFavoritOverrides((prev) => ({
-            ...prev,
-            [id]: nuværende,
-          }));
-
-          if (result?.status === 401) {
-            router.push("/login");
-            return;
-          }
-
-          setFejlBesked(result?.error ?? "Kunne ikke opdatere favorit");
-          return;
-        }
-
-        const bekræftet =
-          typeof result.erFavorit === "boolean" ? result.erFavorit : næste;
-
-        setFavoritOverrides((prev) => ({
-          ...prev,
-          [id]: bekræftet,
-        }));
-      } finally {
-        setPendingIds((prev) => {
-          const next = new Set(prev);
-          next.delete(id);
-          return next;
-        });
-      }
     });
   };
 
@@ -109,12 +71,6 @@ export default function BoligListeClient({
 
   return (
     <div className="wrapper">
-      {fejlBesked && (
-        <p role="alert" className="favorit-fejl">
-          {fejlBesked}
-        </p>
-      )}
-
       <div className="filter-bar">
         <div className="filter-item filter-type">
           <Sortering valgtType={valgtType} onTypeSkift={setValgtType} />
@@ -137,7 +93,6 @@ export default function BoligListeClient({
           filtreredeBoliger.map((home) => {
             const boligUrl = `/Boligdetalje/${home.slug}`;
             const erGemt = erBoligFavorit(home.id);
-            const erIGang = pendingIds.has(home.id);
 
             return (
               <article key={home.id} className="home-card">
@@ -163,7 +118,6 @@ export default function BoligListeClient({
                       erFavorit={erGemt}
                       onToggle={() => toggleFavorit(home.id)}
                       adresse={home.address1}
-                      disabled={erIGang}
                     />
                   </div>
                 </div>

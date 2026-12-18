@@ -1,0 +1,216 @@
+.detaljeWrapper {
+  --text: #18202c;
+  --muted: #667085;
+  --border: #e5e7eb;
+  --surface: #ffffff;
+
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Hero-billede i fuld bredde */
+.imgContainer {
+  width: 100%;
+  height: clamp(280px, 42vw, 480px);
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.homeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Centreret 1110px-spor til alt indhold under hero */
+.detaljeWrapper > .topInfo,
+.detaljeWrapper > section:nth-of-type(3),
+.detaljeWrapper > section:nth-of-type(4) {
+  width: min(1110px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* Adresse, ikoner og pris */
+.topInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 85px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.topInfo h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.topInfo > div:first-child p {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.ikonKasse {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ikoner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.ikoner:hover {
+  background: #f3f4f6;
+}
+
+.ikoner img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.penge p {
+  margin: 0;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Nøgletal-sektion (3 kolonner hvis du tilføjer en 3. ul) */
+.detaljeWrapper > section:nth-of-type(3) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 56px;
+  padding: 36px 0 48px;
+}
+
+.detaljeWrapper > section:nth-of-type(3) > div ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9375rem;
+}
+
+.detaljeWrapper > section:nth-of-type(3) > div li {
+  color: var(--muted);
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Beskrivelse + Ansvarlig mægler (spænder over hele 1110px-rækken) */
+.detaljeWrapper > section:nth-of-type(3) > section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  align-items: start;
+}
+
+.detaljeWrapper > section:nth-of-type(3) > section > div:first-child {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #374151;
+}
+
+/* Mæglerkort */
+.detaljeWrapper > section:nth-of-type(3) > section > div:nth-of-type(2) {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px 20px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.detaljeWrapper > section:nth-of-type(3) > section > div:nth-of-type(2) > p {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.detaljeWrapper > section:nth-of-type(3) > section > div:nth-of-type(2) > div:first-of-type img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.detaljeWrapper > section:nth-of-type(3) > section > div:nth-of-type(2) > div:nth-of-type(2) {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.detaljeWrapper > section:nth-of-type(3) > section > div:nth-of-type(2) > div:nth-of-type(3) {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Ekstra billeder i bunden */
+.detaljeWrapper > section:nth-of-type(4) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 0 0 72px;
+}
+
+.detaljeWrapper > section:nth-of-type(4) .homeImg {
+  height: 240px;
+}
+
+/* Responsiv tilpasning */
+@media (max-width: 960px) {
+  .detaljeWrapper > section:nth-of-type(3) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+  }
+
+  .detaljeWrapper > section:nth-of-type(3) > section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topInfo {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ikonKasse {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .detaljeWrapper > section:nth-of-type(3) {
+    grid-template-columns: 1fr;
+  }
+
+  .detaljeWrapper > section:nth-of-type(3) > section > div:nth-of-type(2) {
+    grid-template-columns: 1fr;
+  }
+}

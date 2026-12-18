@@ -1,13 +1,16 @@
-import { getFavoritesAction } from "@/app/actions/favoritter";
-import FavoritterListe from "../../Components/Favoritkomponentet/index";
+import FavoritterClient from "../../Components/Favoritkomponentet/favoritterClient";
+
 
 export default async function FavoritterPage() {
-  const favoritter = await getFavoritesAction();
+  const res = await fetch("https://dinmaegler.up.railway.app/homes", {
+    cache: "no-store",
+  });
+  const json = res.ok ? await res.json() : [];
 
-  return (
-    <main>
-      <h1>Mine favoritboliger</h1>
-      <FavoritterListe favoritter={favoritter} />
-    </main>
-  );
+  // Sikrer at vi altid sender et array videre, uanset om API'et wrapper det
+  const homes = Array.isArray(json)
+    ? json
+    : json.homes || json.data || json.results || [];
+
+  return <FavoritterClient homes={homes} />;
 }
