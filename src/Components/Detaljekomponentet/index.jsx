@@ -10,7 +10,8 @@ export default async function BoligDetalje({ slug }) {
   if (svar.status === 404) notFound();
   if (!svar.ok) throw new Error(`Kunne ikke hente bolig (${svar.status})`);
 
-  const home = await svar.json();
+  const json = await svar.json();
+  const home = json.data;
   const [firstImage, ...restImages] = home.images ?? [];
 
   return (
@@ -29,11 +30,14 @@ export default async function BoligDetalje({ slug }) {
 
       <section>
         <div>
-          <h1>{home.data.address1}</h1>
+          <h1>{home.address1}</h1>
+          <p>
+            {home.postalcode} {home.city}
+          </p>
         </div>
         <div>
           <Image
-            sec="/group54.png"
+            src="/Group54.png"
             alt="se billeder af hus"
             width={42}
             height={35}
@@ -41,72 +45,75 @@ export default async function BoligDetalje({ slug }) {
         </div>
         <div>
           <Image
-            sec="/group55.png"
+            src="/Group55.png"
             alt="se tegning af hus"
             width={37}
             height={37}
           />
         </div>
         <div>
-          <Image sec="/group56.png" alt="se på kort" width={37} height={37} />
-        </div>
-        <div>
-          <Image sec="/group56.png" alt="se på kort" width={37} height={37} />
+          <Image
+            src="/Group56.png"
+            alt="se på kort"
+            width={37}
+            height={37}
+          />
         </div>
         <div>
           <Image
-            sec="/group57.png"
+            src="/Group57.png"
             alt="føj til favoritter"
             width={37}
             height={37}
           />
         </div>
-        <div>{home.data.price.toLocaleString("da-DK")} kr.</div>
+        <div>{home.price.toLocaleString("da-DK")} kr.</div>
       </section>
 
       <section>
         <div>
           <ul>
-            <li>Sagsnummer:{home.data.id}</li>
-            <li>Bolig areal{home.data.livingspace}</li>
-            <li>Grund areal{home.data.lotsize}</li>
-            <li>Rum/Værelser:{home.data.rooms}</li>
-            <li>Antal/plan{home.data.basementsize}</li>
+            <li>Sagsnummer: {home.id}</li>
+            <li>Bolig areal: {home.livingspace} m²</li>
+            <li>Grund areal: {home.lotsize} m²</li>
+            <li>Rum/Værelser: {home.rooms}</li>
+            <li>Type: {home.type}</li>
           </ul>
         </div>
         <div>
           <ul>
-            <li>Kælder: {home.data.basementsize}</li>
-            <li>{home.data.built}</li>
-            <li>{home.data.remodel}</li>
-            <li>{home.data.rooms}</li>
-            <li>{home.data.energilabel}</li>
+            <li>Kælder: {home.basementsize ?? "Ingen"}</li>
+            <li>Byggeår: {home.built}</li>
+            <li>Ombygget: {home.remodel}</li>
+            <li>Energimærke: {home.energylabel}</li>
           </ul>
         </div>
+
         <section>
-          <div>{home.data.description}</div>
-          <div>
-            <p>Ansvarlig mægler</p>
+          <div>{home.description}</div>
+          {home.agent && (
             <div>
-              <Image
-              src="https://dinmaegler.up.railway.app/file-bucket/karina.jpg"
-              alt="navn på mægler Karina"
-              width={280}
-              height={280}
-              />
+              <p>Ansvarlig mægler</p>
+              <div>
+                <Image
+                  src={`${API}/file-bucket${home.agent.image.path}`}
+                  alt={`Mægler ${home.agent.name}`}
+                  width={home.agent.image.width}
+                  height={home.agent.image.height}
+                />
+              </div>
+              <div>
+                {home.agent.name} <br />
+                {home.agent.title}
+              </div>
+              <div>
+                {home.agent.phone} <br />
+                {home.agent.email}
+              </div>
             </div>
-            <div>{home.data.agent.name} <br />
-            {home.data.agent.title}</div>
-            <div>{home.data.agent.phone} <br />
-            {home.data.agent.email}</div>
+          )}
         </section>
       </section>
-
-      <p>
-        {home.postalcode} {home.city}
-      </p>
-      <p>Pris: {home.price.toLocaleString("da-DK")} kr.</p>
-      <p>{home.description}</p>
 
       {restImages.length > 0 && (
         <section>

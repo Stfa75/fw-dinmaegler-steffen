@@ -1,7 +1,26 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import "./search.css";
 
 export default function Hero() {
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const trimmed = query.trim();
+
+    if (!trimmed) {
+      router.push("/boliger");
+      return;
+    }
+
+    router.push(`/boliger?q=${encodeURIComponent(trimmed)}`);
+  }
+
   return (
     <section className="heroSection" aria-label="Boligsøgning">
       <div className="heroMedia">
@@ -25,7 +44,7 @@ export default function Hero() {
             i 74 butikker
           </h2>
 
-          <form action="" className="searchForm">
+          <form onSubmit={handleSubmit} className="searchForm">
             <label htmlFor="search-input" className="label">
               Hvad skal din bolig indeholde
             </label>
@@ -34,6 +53,9 @@ export default function Hero() {
               <input
                 type="search"
                 id="search-input"
+                name="q"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
                 className="searchInput"
                 placeholder="Søg på f.eks. glaskeramisk komfur, bryggers, kælder eller lignende"
               />

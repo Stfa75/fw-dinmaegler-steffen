@@ -1,4 +1,4 @@
-import Image from "next/image";
+
 import Top from "../Components/Top-bar/index"
 import Nav from "../Components/Navbar/index"
 import Srcform from"../Components/Searchform/index"
@@ -7,7 +7,7 @@ import Erfaring from"../Components/Erfaring/index"
 import Agent from"../Components/Agentkomponent/index"
 import Reklame from "../Components/Appreklamekomponent/index"
 import Footer from "../Components/Footerkomponent/index"
-import Det from "../Components/Detaljekomponentet/index"
+import Newsletter from "../Components/Newsletterkomponent/index"
 
 
 export default function Home() {
@@ -18,9 +18,12 @@ export default function Home() {
     <Srcform />
     <Erfaring />
     <Boliger />
+    <Newsletter />
     <Agent />    
     <Reklame />
     <Footer />
+    
+
     
     
     

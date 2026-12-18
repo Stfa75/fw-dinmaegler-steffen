@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import "./footer.css";
 
@@ -69,16 +70,16 @@ export default function Footer() {
             <nav aria-label="footerNav">
               <ul>
                 <li>
-                  <a href="/Boliger">Boligere til salg</a>
+                  <Link href="/Boliger">Boligere til salg</Link>
                 </li>
                 <li>
-                  <a href="/Agenter">Mæglere</a>
+                  <Link href="/Agenter">Mæglere</Link>
                 </li>
                 <li>
-                  <a href="/kontakt">Kontakt os</a>
+                  <Link href="/kontakt">Kontakt os</Link>
                 </li>
                 <li>
-                  <a href="/admin">Log ind / Bliv bruger</a>
+                  <Link href="/admin">Log ind / Bliv bruger</Link>
                 </li>
               </ul>
             </nav>

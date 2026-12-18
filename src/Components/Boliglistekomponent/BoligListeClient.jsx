@@ -1,29 +1,94 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Sortering from "../Sorteringskomponent/index";
 import Pris from "../Prisintervalkomponent/index";
 import HjerteKnap from "../Hjerteknapkomponent/index";
+import { toggleFavoriteAction } from "../../app/actions/favoritter";
 import "./boligliste.css";
 
 const MIN_PRIS = 0;
 const MAX_PRIS = 15000000;
+const EMPTY_FAVORITE_IDS = [];
 
-export default function BoligListeClient({ homes = [] }) {
+export default function BoligListeClient({
+  homes = [],
+  favoriteIds = EMPTY_FAVORITE_IDS,
+}) {
+  const router = useRouter();
   const [valgtType, setValgtType] = useState("alle");
   const [prisInterval, setPrisInterval] = useState({
     min: MIN_PRIS,
     max: MAX_PRIS,
   });
-  const [favoritter, setFavoritter] = useState({});
+  const [favoritOverrides, setFavoritOverrides] = useState({});
+  const [pendingIds, setPendingIds] = useState(() => new Set());
+  const [fejlBesked, setFejlBesked] = useState(null);
+  const [, startTransition] = useTransition();
+
+  const serverFavoriteSet = new Set(Array.isArray(favoriteIds) ? favoriteIds : []);
+
+  const erBoligFavorit = (id) => {
+    if (Object.prototype.hasOwnProperty.call(favoritOverrides, id)) {
+      return Boolean(favoritOverrides[id]);
+    }
+    return serverFavoriteSet.has(id);
+  };
 
   const toggleFavorit = (id) => {
-    setFavoritter((prev) => ({
+    if (pendingIds.has(id)) return;
+
+    const nuværende = erBoligFavorit(id);
+    const næste = !nuværende;
+
+    setFejlBesked(null);
+    setPendingIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+    setFavoritOverrides((prev) => ({
       ...prev,
-      [id]: !prev[id],
+      [id]: næste,
     }));
+
+    startTransition(async () => {
+      try {
+        const result = await toggleFavoriteAction(id, nuværende);
+
+        if (!result?.ok) {
+          setFavoritOverrides((prev) => ({
+            ...prev,
+            [id]: nuværende,
+          }));
+
+          if (result?.status === 401) {
+            router.push("/login");
+            return;
+          }
+
+          setFejlBesked(result?.error ?? "Kunne ikke opdatere favorit");
+          return;
+        }
+
+        const bekræftet =
+          typeof result.erFavorit === "boolean" ? result.erFavorit : næste;
+
+        setFavoritOverrides((prev) => ({
+          ...prev,
+          [id]: bekræftet,
+        }));
+      } finally {
+        setPendingIds((prev) => {
+          const next = new Set(prev);
+          next.delete(id);
+          return next;
+        });
+      }
+    });
   };
 
   const filtreredeBoliger = homes.filter((home) => {
@@ -44,6 +109,12 @@ export default function BoligListeClient({ homes = [] }) {
 
   return (
     <div className="wrapper">
+      {fejlBesked && (
+        <p role="alert" className="favorit-fejl">
+          {fejlBesked}
+        </p>
+      )}
+
       <div className="filter-bar">
         <div className="filter-item filter-type">
           <Sortering valgtType={valgtType} onTypeSkift={setValgtType} />
@@ -65,6 +136,8 @@ export default function BoligListeClient({ homes = [] }) {
         {filtreredeBoliger.length > 0 ? (
           filtreredeBoliger.map((home) => {
             const boligUrl = `/Boligdetalje/${home.slug}`;
+            const erGemt = erBoligFavorit(home.id);
+            const erIGang = pendingIds.has(home.id);
 
             return (
               <article key={home.id} className="home-card">
@@ -87,9 +160,10 @@ export default function BoligListeClient({ homes = [] }) {
                     }}
                   >
                     <HjerteKnap
-                      erFavorit={Boolean(favoritter[home.id])}
+                      erFavorit={erGemt}
                       onToggle={() => toggleFavorit(home.id)}
                       adresse={home.address1}
+                      disabled={erIGang}
                     />
                   </div>
                 </div>

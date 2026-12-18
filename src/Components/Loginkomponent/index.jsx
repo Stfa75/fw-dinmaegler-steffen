@@ -17,14 +17,13 @@ export default function LoginForm() {
     e.preventDefault();
     setError("");
     setLoading(true);
-    console.log("handleSubmit blev kaldt med:", { email, password });
 
     try {
       const res = await fetch("https://dinmaegler.up.railway.app/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          identifier: email, // eller `email` afhængigt af hvad API'et forventer
+          email,
           password,
         }),
       });
@@ -40,14 +39,12 @@ export default function LoginForm() {
         return;
       }
 
-      // Hvis API'et returnerer en token (f.eks. data.jwt eller data.token),
-      // kan du gemme den her, så du kan sende den med i Authorization-header på andre kald
       if (data.jwt || data.token) {
-        document.cookie = `token=${data.jwt || data.token}; path=/; max-age=86400; SameSite=Lax`;
+        document.cookie = `token=${data.jwt || data.token}; path=/; max-age=3600; SameSite=Lax`;
       }
 
-      // Skift "/dashboard" til den side, brugeren skal lande på efter login
-      router.push("/dashboard");
+      // Skift "/dashboard" til fx "/" hvis du ikke har oprettet en /dashboard-side endnu
+      router.push("/");
       router.refresh();
     } catch {
       setError("Kunne ikke forbinde til login-serveren. Prøv igen.");

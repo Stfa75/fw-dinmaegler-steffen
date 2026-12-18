@@ -23,8 +23,8 @@ export default function Erfaring() {
 
         <div className="erfaringsKort">
           <Image
-            src="/blueretangel.png"
-            alt=""
+            src="/blue.png"
+            alt="en blaa baggrund"
             width={210}
             height={210}
             className="billede3"

@@ -1,37 +1,11 @@
-import { Suspense } from "react";
-import { notFound } from "next/navigation";
+import Boligdetalje from "../../../Components/Detaljekomponentet/index";
 
-async function hentBolig(slug) {
-  "use cache";
-
-  const svar = await fetch(`https://dinmaegler.up.railway.app/homes/${slug}`);
-
-  if (svar.status === 404) {
-    return null;
-  }
-
-  if (!svar.ok) {
-    throw new Error(`Kunne ikke hente bolig (${svar.status})`);
-  }
-
-  return svar.json();
-}
-
-async function BoligIndhold({ params }) {
+export default async function BoligDetaljeSide({ params }) {
   const { slug } = await params;
-  const data = await hentBolig(slug);
 
-  if (!data) {
-    notFound();
-  }
-
-  return <h1>{data.address1}</h1>;
-}
-
-export default function Detalje({ params }) {
   return (
-    <Suspense fallback={<p>Indlæser bolig...</p>}>
-      <BoligIndhold params={params} />
-    </Suspense>
+    <main>
+      <Boligdetalje slug={slug} />
+    </main>
   );
 }

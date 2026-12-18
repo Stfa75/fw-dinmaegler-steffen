@@ -1,21 +1,38 @@
 .agent-kort {
     max-width: 1920px;
-    min-height: 858px;
     width: 100%;
     background-color: white;
     margin: 0 auto;
 }
 
-.agent-kort h1 {
+.agent-kort > h1 {
     text-align: center;
     font-size: 2rem;
     margin-top: 7rem;
 }
 
-.agent-kort p {
+.agent-kort > p {
     text-align: center;
     font-size: 1.2rem;
     margin-top: 1rem;
+}
+
+.overskrift2 {
+    width: 100%;
+    height: 200px;
+    background-color: rgba(51, 72, 92, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overskrift2 h1 {
+    margin: 0;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+    font-size: 3rem;
+    line-height: 1.2;
 }
 
 /* Grid med 3 agenter pr. række på desktop */
@@ -27,10 +44,24 @@
     width: 100%;
     max-width: 1200px;
     margin: 40px auto 0;
-    padding: 0 20px;
+    padding: 0 20px 80px;
 }
 
-.single-agent > div {
+.agent-link {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.agent-link:hover {
+    transform: translateY(-4px);
+}
+
+.agent-link > div {
     width: 100%;
     max-width: 350px;
     min-height: 450px;
@@ -51,6 +82,31 @@
     border-radius: 5px;
     box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.25);
     padding-bottom: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.agent-link:hover .agent-info {
+    border-color: rgb(5, 24, 44);
+}
+
+.agent-info h2 {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.agent-info p {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+.agent-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
 
 /* Mere specifik regel så agent-portrættet ikke overskrives af ikon-reglen */
@@ -64,20 +120,6 @@
 .insta {
     width: 16px;
     height: 20px;
-}
-
-.agent-icons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-}
-
-.agent-info h2 {
-    margin-top: 30px;
-    text-align: center;
-    font-size: 1.5rem;
-    font-weight: 600;
 }
 
 .knap2 {
@@ -100,23 +142,7 @@
     text-decoration: none;
     margin-bottom: 75px;
 }
-.overskrift2 {
-    width: 100%;
-    height: 200px;
-    background-color: rgba(51, 72, 92, 1);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 
-.overskrift2 h1 {
-    margin: 0;
-    text-align: center;
-    color: white;
-    font-weight: 600;
-    font-size: 3rem;
-    line-height: 1.2;
-}
 /* Tablet: 2 kolonner */
 @media (max-width: 1120px) {
     .single-agent {
